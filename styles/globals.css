@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom globals */
+:root {
+  --glass: rgba(255,255,255,0.03);
+}
+
+html, body, #__next {
+  height: 100%;
+}
+
+html.light body {
+  @apply bg-gradient-to-b from-[#ffffff] via-[#fdf8f6] to-[#f3ece7] text-black;
+}
+
+
+
+html.dark body {
+  @apply bg-gradient-to-b from-[#0f0d16] via-[#121018] to-[#0b0910] text-gray-100;
+}
+
+
+/* Movie card hover */
+.movie-card {
+  transition: transform .35s cubic-bezier(.22,.9,.2,1), box-shadow .35s;
+}
+.movie-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* glass panel */
+.glass {
+  @apply rounded-xl backdrop-blur-md border;
+}
+
+/* Light Mode */
+html.light .glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.35)
+  );
+  border-color: rgba(0, 0, 0, 0.10); /* subtle soft border */
+}
+
+/* Dark Mode */
+html.dark .glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.03)
+  );
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+
+.movie-card-vertical {
+  margin-right: 28px;
+  transform-origin: center;
+  transition: transform .35s ease;
+}
+
+.movie-card-vertical:hover {
+  transform: translateY(-10px);
+}
+
+.trending-scroller {
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+}
+
+.trending-scroller::-webkit-scrollbar {
+  height: 8px;
+}
+
+.trending-scroller::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+}
+
+.cast-scroller {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  white-space: nowrap;
+}
+
+.cast-scroller::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cast-scroller::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 999px;
+}
+
